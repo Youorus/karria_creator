@@ -40,8 +40,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         console.log("[Auth Debug] /auth/me/ response:", data);
       }
 
-      if (data.is_authenticated) {
-        setUser(data);
+      if (data && data.email) {
+        setUser({ ...data, is_authenticated: true });
       } else {
         setUser(null);
       }
@@ -59,12 +59,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isLoading) {
-      const isAuthPage = pathname.startsWith("/login");
-      const hasAccess = user && (user.role === "ADMIN" || user.is_superuser);
+      const isAuthPage = pathname.startsWith("/login") || pathname === "/";
 
       if (!user && !isAuthPage) {
         router.push("/login");
-      } else if (user && isAuthPage && hasAccess) {
+      } else if (user && isAuthPage) {
         router.push("/dashboard");
       }
     }

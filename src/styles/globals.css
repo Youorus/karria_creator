@@ -4,59 +4,52 @@
 
 @layer base {
   :root {
-    /* Fond très clair et texte sombre pour une lisibilité parfaite (Light Mode) */
+    /* Karria Light Mode - Clean, airy, and professional */
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 224 71.4% 4.1%;
 
-    /* Cartes légèrement détachées du fond si nécessaire, mais souvent blanches en SaaS */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 224 71.4% 4.1%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 224 71.4% 4.1%;
 
-    /* Couleur Primaire: Le bleu de la marque Papiers Express (#173083) */
-    --primary: 226 70% 30%; 
-    --primary-foreground: 0 0% 100%; /* Blanc pur pour un contraste parfait */
+    /* Karria Primary: A vibrant tech blue/cyan */
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
 
-    /* Couleurs secondaires douces */
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
 
-    /* Couleurs neutres pour les textes secondaires et les bordures */
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
 
-    /* Destructive (Rouge moderne) */
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 210 40% 98%;
 
-    /* Bordures subtiles pour séparer les éléments sans surcharger */
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 226 70% 30%;
+    --ring: 210 100% 50%;
 
-    --radius: 0.75rem; /* Coins un peu plus arrondis pour un côté plus friendly */
+    --radius: 0.75rem;
   }
 
   .dark {
-    /* Fond très sombre, "Midnight" ou "Zinc" profond pour le Dark Mode */
+    /* Karria Dark Mode - Deep midnight with vibrant accents */
     --background: 224 71% 4%;
     --foreground: 210 40% 98%;
 
-    /* Cartes très légèrement plus claires pour donner de la profondeur */
-    --card: 224 71% 8%;
+    --card: 224 71% 7%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 224 71% 8%;
+    --popover: 224 71% 7%;
     --popover-foreground: 210 40% 98%;
 
-    /* Primaire ajustée pour être lisible sur fond noir mais toujours bleue */
-    --primary: 226 80% 60%;
-    --primary-foreground: 0 0% 100%; /* Blanc pur pour garantir la lisibilité */
+    --primary: 210 100% 50%;
+    --primary-foreground: 210 40% 98%;
 
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -68,11 +61,11 @@
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 210 40% 98%;
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 226 80% 60%;
+    --ring: 210 100% 50%;
   }
 }
 
@@ -82,6 +75,23 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    /* antialiased donne un rendu de police plus fin et premium sur macOS/iOS */
+  }
+}
+
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+  }
+  
+  .dark .glow-primary {
+    box-shadow: 0 0 25px hsl(var(--primary) / 0.25);
+  }
+
+  .text-gradient-karria {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-blue-600;
+  }
+
+  .bg-gradient-karria {
+    @apply bg-gradient-to-br from-slate-900 via-slate-950 to-black;
   }
 }

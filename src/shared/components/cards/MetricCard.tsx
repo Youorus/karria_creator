@@ -13,10 +13,11 @@ interface MetricCardProps {
     isPositive: boolean;
   };
   className?: string;
-  colorPreset?: "violet" | "fuchsia" | "emerald" | "amber" | "cyan" | "rose";
+  colorPreset?: "primary" | "violet" | "fuchsia" | "emerald" | "amber" | "cyan" | "rose";
 }
 
 const colorMap = {
+  primary: "bg-primary/10 text-primary",
   violet: "bg-violet-500/10 text-violet-500",
   fuchsia: "bg-fuchsia-500/10 text-fuchsia-500",
   emerald: "bg-emerald-500/10 text-emerald-500",

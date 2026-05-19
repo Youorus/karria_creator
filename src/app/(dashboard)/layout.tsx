@@ -3,7 +3,7 @@
 import { AppSidebar } from "@/shared/components/layout/AppSidebar";
 import { AppTopbar } from "@/shared/components/layout/AppTopbar";
 import { useAuth } from "@/providers/auth-provider";
-import { Loader2, AlertTriangle, RefreshCcw } from "lucide-react";
+import { Loader2, ShieldAlert } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 
 export default function DashboardLayout({
@@ -11,50 +11,40 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, isLoading, checkAuth } = useAuth();
+  const { user, isLoading } = useAuth();
 
   if (isLoading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-white dark:bg-slate-950">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      <div className="flex h-screen items-center justify-center bg-background">
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
   }
 
-  const hasAccess = user && (user.role === "ADMIN" || user.is_superuser);
-
-  if (!user || !hasAccess) {
+  if (!user) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-white dark:bg-slate-950 space-y-4">
-        <AlertTriangle className="h-12 w-12 text-destructive" />
-        <h2 className="text-xl font-bold">Accès non autorisé</h2>
-        <p className="text-muted-foreground max-w-md text-center">
-          {user 
-            ? "Votre compte ne possède pas les droits d'administration nécessaires pour accéder à cette interface (rôle manquant ou insuffisant)." 
-            : "Vous n'êtes pas connecté."}
-        </p>
-        <div className="flex gap-4 pt-4">
-          <Button onClick={() => checkAuth()}>
-            <RefreshCcw className="mr-2 h-4 w-4" />
-            Vérifier à nouveau
-          </Button>
-          {user && (
-            <Button variant="outline" onClick={() => window.location.href = "/login"}>
-              Retour à la connexion
-            </Button>
-          )}
+      <div className="flex h-screen flex-col items-center justify-center bg-background p-6 text-center">
+        <div className="h-16 w-16 rounded-2xl bg-destructive/10 flex items-center justify-center mb-6">
+          <ShieldAlert className="h-8 w-8 text-destructive" />
         </div>
+        <h2 className="text-2xl font-bold mb-2">Accès non autorisé</h2>
+        <p className="text-muted-foreground max-w-sm mb-8">
+          Vous devez être connecté pour accéder à votre espace Creator.
+        </p>
+        <Button onClick={() => window.location.href = "/login"} className="glow-primary">
+          Aller à la connexion
+        </Button>
       </div>
     );
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-white dark:bg-slate-950">
+    <div className="flex h-screen overflow-hidden bg-background">
       <AppSidebar />
       <div className="flex flex-col flex-1 overflow-hidden">
         <AppTopbar />
-        <main className="flex-1 overflow-y-auto p-6 bg-slate-50/30 dark:bg-transparent">
-          <div className="max-w-7xl mx-auto">
+        <main className="flex-1 overflow-y-auto bg-slate-50/50 dark:bg-transparent">
+          <div className="container max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
             {children}
           </div>
         </main>

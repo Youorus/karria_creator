@@ -1,66 +1,64 @@
-# Papiers Express Creator Program
+# Karria Creator Space
 
-Plateforme SaaS moderne pour gérer le programme de créateurs et collaborateurs marketing de Papiers Express.
+Plateforme SaaS premium pour la gestion du programme Creator Marketing de **Karria**. Inspirée par les meilleurs standards du marché (Linear, Stripe, Vercel), cette interface offre une expérience fluide et soignée pour les créateurs de contenu et les administrateurs.
 
-## Stack Technique
+## ✨ Caractéristiques
+
+- **Identité Visuelle Premium** : Design moderne avec support complet du Dark Mode, effets de glow et micro-animations.
+- **Dashboard Analytics** : Vue d'ensemble des performances, taux de réponse et croissance du réseau.
+- **Gestion des Créateurs** : Filtres avancés, multi-vues (Grille/Liste) et suivi des KPIs d'engagement.
+- **Administration Centralisée** : Tunnel de conversion, gestion d'équipe et logs d'activité.
+- **Authentification JWT** : Sécurisée via tokens (Access & Refresh) avec injection automatique.
+
+## 🛠️ Stack Technique
 
 - **Framework**: Next.js 14 (App Router)
 - **Langage**: TypeScript
 - **Styling**: Tailwind CSS
 - **UI Components**: shadcn/ui (Radix UI)
 - **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Data Fetching**: TanStack Query (React Query)
-- **Forms**: React Hook Form + Zod
-- **API Client**: Axios
 - **Charts**: Recharts
+- **Icons**: Lucide React
 - **Notifications**: Sonner
 
-## Installation
+## 🚀 Installation
 
-1. Cloner le projet
-2. Installer les dépendances :
+1. **Cloner le projet**
+   ```bash
+   git clone git@github.com:Youorus/karria-creator.git
+   cd karria-creator
+   ```
+
+2. **Installer les dépendances**
    ```bash
    npm install
    ```
-3. Créer un fichier `.env.local` (copier depuis `.env.example`) :
+
+3. **Configuration**
+   Créez un fichier `.env.local` :
    ```bash
-   cp .env.example .env.local
+   NEXT_PUBLIC_API_BASE_URL=your_api_url
    ```
-4. Lancer le serveur de développement :
+
+4. **Lancer le serveur de développement**
    ```bash
    npm run dev
    ```
 
-## Architecture
+## 🏗️ Architecture
 
-Le projet suit une architecture modulaire basée sur les **features** :
+Le projet est structuré par **features** pour une meilleure scalabilité :
 
-- `src/app`: Routes et layouts (Next.js App Router)
-- `src/features`: Logique métier découpée par domaine (auth, creators, social-leads, dashboard)
-  - `components/`: Composants spécifiques à la feature
-  - `hooks/`: Hooks personnalisés pour la feature
-  - `services/`: Appels API spécifiques à la feature
-  - `schemas/`: Validation Zod
-  - `types/`: Types TypeScript
-- `src/shared`: Composants, services et utilitaires partagés
-- `src/providers`: Fournisseurs de contexte (Auth, Theme, Query)
-- `src/styles`: Configuration globale du design system
+- `src/app`: Routes et layouts (Next.js App Router).
+- `src/features`: Logique métier isolée (auth, creators, dashboard, admin).
+- `src/shared`: Composants UI, services API et hooks réutilisables.
+- `src/providers`: Providers globaux (Auth, Theme, React Query).
+- `public`: Assets statiques et icônes Karria.
 
-## Authentification
+## 🎨 Design System
 
-L'application utilise l'authentification par session/cookies de Django.
-Le client gère automatiquement :
-- La récupération du token CSRF (`X-CSRFToken`)
-- L'inclusion des credentials dans toutes les requêtes
-- La protection des routes via `AuthProvider`
+Le système repose sur des variables CSS dynamiques définies dans `globals.css`, permettant un basculement instantané entre les thèmes clair et sombre tout en respectant l'identité visuelle de Karria (Cyan Tech / Midnight Blue).
 
-## Conventions
+---
 
-- Fichiers : `kebab-case`
-- Composants : `PascalCase`
-- Hooks : `useXxx`
-- Services : `xxx.service.ts`
-- Schémas : `xxx.schema.ts`
-- Types : `xxx.types.ts`
-- Langue : Toute l'interface est en **Français**.
+© 2026 Karria Inc. Tous droits réservés.

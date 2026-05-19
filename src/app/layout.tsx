@@ -16,37 +16,37 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://creator.papiers-express.fr"),
+  metadataBase: new URL("https://creator.karria.fr"),
   title: {
-    template: "%s | Papiers Express Creator",
-    default: "Papiers Express Creator Program | Espace Partenaires",
+    template: "%s | Karria Creator Space",
+    default: "Karria Creator Program | L'espace des créateurs premium",
   },
-  description: "Plateforme officielle de gestion pour les créateurs et partenaires de Papiers Express. Suivez vos leads, vos statistiques et vos commissions en temps réel.",
-  keywords: ["Papiers Express", "Creator Program", "Partenaires", "SaaS", "Dashboard", "Affiliation", "Démarches administratives"],
-  authors: [{ name: "Papiers Express" }],
-  creator: "Papiers Express",
-  publisher: "Papiers Express",
+  description: "Plateforme officielle de gestion pour les créateurs du programme Karria. Gérez vos collaborations, suivez vos campagnes et développez votre audience.",
+  keywords: ["Karria", "Creator Program", "Marketing d'influence", "TikTok", "Instagram", "SaaS", "Dashboard"],
+  authors: [{ name: "Karria" }],
+  creator: "Karria",
+  publisher: "Karria",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
+    icon: "/karria-icon.svg",
+    shortcut: "/karria-icon.svg",
     apple: "/logo-icone.png",
   },
   openGraph: {
-    title: "Papiers Express Creator Program",
-    description: "Gérez votre activité de partenaire Papiers Express. Suivez vos leads et commissions en direct.",
-    url: "https://creator.papiers-express.fr",
-    siteName: "Papiers Express Creator",
+    title: "Karria Creator Space",
+    description: "Rejoignez le programme Creator de Karria et gérez vos campagnes avec des outils premium.",
+    url: "https://creator.karria.fr",
+    siteName: "Karria Creator",
     images: [
       {
         url: "/full_logo.png",
         width: 1200,
         height: 630,
-        alt: "Papiers Express Creator Program",
+        alt: "Karria Creator Space",
       },
     ],
     locale: "fr_FR",
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Papiers Express Creator Program",
-    description: "Plateforme de gestion pour les créateurs et partenaires de Papiers Express.",
+    title: "Karria Creator Space",
+    description: "Plateforme de gestion premium pour les créateurs Karria.",
     images: ["/full_logo.png"],
   },
   robots: {
@@ -81,8 +81,8 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
+          defaultTheme="dark"
+          enableSystem={true}
           disableTransitionOnChange
         >
           <QueryProvider>

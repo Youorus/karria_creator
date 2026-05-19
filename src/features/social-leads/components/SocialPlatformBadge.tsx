@@ -16,12 +16,12 @@ interface SocialPlatformBadgeProps {
 }
 
 const platformMap: Record<SocialPlatform, { label: string; icon: any; className: string }> = {
-  TIKTOK: { label: "TikTok", icon: Video, className: "bg-black text-white border-black" },
-  INSTAGRAM: { label: "Instagram", icon: Instagram, className: "bg-pink-500/10 text-pink-500 border-pink-500/20" },
-  YOUTUBE: { label: "YouTube", icon: Youtube, className: "bg-red-500/10 text-red-500 border-red-500/20" },
-  FACEBOOK: { label: "Facebook", icon: Facebook, className: "bg-blue-600/10 text-blue-600 border-blue-600/20" },
-  LINKEDIN: { label: "LinkedIn", icon: Linkedin, className: "bg-blue-700/10 text-blue-700 border-blue-700/20" },
-  OTHER: { label: "Autre", icon: Globe, className: "bg-slate-500/10 text-slate-500 border-slate-500/20" },
+  TIKTOK: { label: "TikTok", icon: Video, className: "bg-black text-white border-transparent" },
+  INSTAGRAM: { label: "Instagram", icon: Instagram, className: "bg-gradient-to-r from-pink-500 to-orange-400 text-white border-transparent" },
+  YOUTUBE: { label: "YouTube", icon: Youtube, className: "bg-red-600 text-white border-transparent" },
+  FACEBOOK: { label: "Facebook", icon: Facebook, className: "bg-blue-600 text-white border-transparent" },
+  LINKEDIN: { label: "LinkedIn", icon: Linkedin, className: "bg-blue-700 text-white border-transparent" },
+  OTHER: { label: "Autre", icon: Globe, className: "bg-slate-500 text-white border-transparent" },
 };
 
 export function SocialPlatformBadge({ platform, className }: SocialPlatformBadgeProps) {
@@ -29,7 +29,7 @@ export function SocialPlatformBadge({ platform, className }: SocialPlatformBadge
   const Icon = config.icon;
   
   return (
-    <Badge variant="outline" className={cn("font-medium gap-1.5", config.className, className)}>
+    <Badge variant="outline" className={cn("font-bold gap-1.5 px-2 py-0.5 text-[10px] uppercase tracking-wider", config.className, className)}>
       <Icon className="h-3 w-3" />
       {config.label}
     </Badge>

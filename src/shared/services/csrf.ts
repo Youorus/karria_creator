@@ -12,11 +12,8 @@ export const getCookie = (name: string): string | null => {
 export const getCsrfToken = () => getCookie("csrftoken");
 
 export const ensureCsrfCookie = async (): Promise<void> => {
-  try {
-    await apiClient.get("/auth/csrf/");
-  } catch (error) {
-    console.error("Failed to fetch CSRF token", error);
-    toast.error("Impossible d’initialiser la sécurité de session.");
-    throw error;
-  }
+  // CSRF token generation is disabled.
+  // The backend uses stateless JWTs (Bearer token) for authentication,
+  // making CSRF protection via tokens unnecessary.
+  return Promise.resolve();
 };

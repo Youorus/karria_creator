@@ -5,193 +5,216 @@ import { Button } from "@/shared/components/ui/button";
 import {
   LayoutDashboard,
   Users,
-  MessageSquare,
+  Zap,
+  MessageCircle,
   Settings,
+  Shield,
   LogOut,
   ChevronLeft,
   ChevronRight,
   Menu,
 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/shared/components/ui/sheet";
+import { KarriaIcon } from "@/shared/components/ui/KarriaIcon";
+import { KarriaFullLogo } from "@/shared/components/ui/KarriaFullLogo";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip";
+import { AppAvatar } from "@/shared/components/avatar/AppAvatar";
 
 export const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Créateurs", href: "/creators", icon: Users },
-  { name: "Leads Sociaux", href: "/social-leads", icon: MessageSquare },
+  { name: "Campagnes", href: "/campaigns", icon: Zap },
+  { name: "Messages", href: "/social-leads", icon: MessageCircle },
   { name: "Paramètres", href: "/settings", icon: Settings },
+  { name: "Admin", href: "/admin", icon: Shield },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  // Desktop Sidebar
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
   return (
-    <motion.div
-      initial={false}
-      animate={{ width: isCollapsed ? 80 : 256 }}
-      className="hidden md:flex relative flex-col h-screen bg-card/80 backdrop-blur-xl border-r shadow-sm z-20"
-    >
-      <div className="flex items-center justify-between h-20 px-4 border-b border-border/50">
-        {!isCollapsed && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex items-center space-x-3 w-full"
-          >
-            <Image 
-              src="/logo-icone.png" 
-              alt="Papiers Express" 
-              width={40}
-              height={40}
-              className="h-10 w-10 object-contain drop-shadow-sm" 
-            />
-            <div className="flex flex-col">
-              <span className="font-bold text-lg leading-tight tracking-tight text-primary">Papiers Express</span>
-              <span className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">Creator</span>
-            </div>
-          </motion.div>
-        )}
-        {isCollapsed && (
-          <Image 
-            src="/logo-icone.png" 
-            alt="Papiers Express" 
-            width={40}
-            height={40}
-            className="h-10 w-10 mx-auto object-contain drop-shadow-sm" 
-          />
-        )}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsCollapsed(!isCollapsed)}
-          className={cn("absolute -right-4 top-6 h-8 w-8 rounded-full border bg-background shadow-md hover:bg-accent", isCollapsed ? "right-[-16px]" : "right-[-16px]")}
-        >
-          {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-        </Button>
-      </div>
+    <TooltipProvider delayDuration={0}>
+      <motion.aside
+        initial={false}
+        animate={{ width: isCollapsed ? 64 : 240 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="hidden lg:flex flex-col h-screen bg-card border-r border-border relative z-30"
+      >
+        {/* Logo Section */}
+        <div className="h-16 flex items-center px-4 mb-4">
+          <Link href="/dashboard" className="flex items-center">
+            <AnimatePresence mode="wait">
+              {isCollapsed ? (
+                <motion.div
+                  key="icon"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <KarriaIcon className="h-8 w-8 text-gray-950 dark:text-white transition-colors duration-200" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="full"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -10 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <KarriaFullLogo className="h-10 w-auto text-gray-950 dark:text-white transition-colors duration-200" />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Link>
+        </div>
 
-      <nav className="flex-1 px-3 py-6 space-y-2 overflow-y-auto">
-        {navigation.map((item) => {
-          const isActive = pathname.startsWith(item.href);
-          return (
-            <Link key={item.name} href={item.href}>
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+        {/* Navigation */}
+        <nav className="flex-1 px-3 space-y-1">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
+            
+            const NavItem = (
+              <Link
+                key={item.name}
+                href={item.href}
                 className={cn(
-                  "flex items-center px-3 py-2.5 rounded-xl transition-all duration-200 group relative overflow-hidden",
-                  isActive
-                    ? "text-primary-foreground shadow-md"
-                    : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
-                  isCollapsed ? "justify-center" : "space-x-3"
+                  "flex items-center h-10 px-3 rounded-md transition-all duration-150 relative group",
+                  isActive 
+                    ? "bg-primary/10 text-primary border-l-2 border-primary" 
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-primary opacity-90"
-                    initial={false}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
-                
-                <item.icon
-                  size={20}
-                  className={cn("relative z-10", isActive ? "text-primary-foreground" : "group-hover:text-primary transition-colors")}
-                />
-                
-                {!isCollapsed && (
-                  <span className="relative z-10 font-medium">{item.name}</span>
-                )}
-              </motion.div>
-            </Link>
-          );
-        })}
-      </nav>
+                <item.icon className={cn("h-5 w-5 shrink-0", isCollapsed ? "mx-auto" : "mr-3")} />
+                {!isCollapsed && <span className="font-medium text-sm whitespace-nowrap">{item.name}</span>}
+              </Link>
+            );
 
-      <div className="p-4 border-t border-border/50">
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className={cn(
-            "flex items-center w-full px-3 py-2.5 text-sm font-medium rounded-xl text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors",
-            isCollapsed ? "justify-center" : "space-x-3"
-          )}
-          onClick={() => logout()}
-        >
-          <LogOut size={20} />
-          {!isCollapsed && <span>Déconnexion</span>}
-        </motion.button>
-      </div>
-    </motion.div>
+            if (isCollapsed) {
+              return (
+                <Tooltip key={item.name}>
+                  <TooltipTrigger asChild>
+                    {NavItem}
+                  </TooltipTrigger>
+                  <TooltipContent side="right">
+                    {item.name}
+                  </TooltipContent>
+                </Tooltip>
+              );
+            }
+
+            return NavItem;
+          })}
+        </nav>
+
+        {/* User & Toggle Section */}
+        <div className="p-3 mt-auto border-t border-border">
+          <div className={cn("flex items-center mb-4", isCollapsed ? "justify-center" : "space-x-3")}>
+            <AppAvatar 
+              name={user?.email || "User"} 
+              className="h-8 w-8"
+            />
+            {!isCollapsed && (
+              <div className="flex flex-col min-w-0">
+                <span className="text-sm font-semibold truncate">{user?.email?.split('@')[0] || "Admin"}</span>
+                <span className="text-xs text-muted-foreground truncate capitalize">{user?.role?.toLowerCase() || "Admin"}</span>
+              </div>
+            )}
+          </div>
+
+          <Button
+            variant="ghost"
+            className={cn(
+              "w-full h-10 text-muted-foreground hover:text-destructive hover:bg-destructive/10",
+              isCollapsed ? "px-0" : "justify-start px-3"
+            )}
+            onClick={() => logout()}
+          >
+            <LogOut className={cn("h-5 w-5", isCollapsed ? "mx-auto" : "mr-3")} />
+            {!isCollapsed && <span className="text-sm font-medium">Déconnexion</span>}
+          </Button>
+
+          <button
+            onClick={() => setIsCollapsed(!isCollapsed)}
+            className="absolute -right-3 top-20 h-6 w-6 rounded-full border border-border bg-card flex items-center justify-center hover:bg-accent transition-colors"
+          >
+            {isCollapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
+          </button>
+        </div>
+      </motion.aside>
+    </TooltipProvider>
   );
 }
 
 export function MobileNav() {
   const pathname = usePathname();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const [open, setOpen] = useState(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="md:hidden">
+        <Button variant="ghost" size="icon" className="lg:hidden">
           <Menu className="h-6 w-6" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-[280px] p-0 flex flex-col">
+      <SheetContent side="left" className="w-[280px] p-0 flex flex-col bg-card">
         <SheetTitle className="sr-only">Menu de navigation</SheetTitle>
-        <div className="flex items-center space-x-3 w-full h-20 px-6 border-b border-border/50">
-          <Image 
-            src="/logo-icone.png" 
-            alt="Papiers Express" 
-            width={32}
-            height={32}
-            className="h-8 w-8 object-contain drop-shadow-sm" 
-          />
-          <div className="flex flex-col">
-            <span className="font-bold text-base leading-tight tracking-tight text-primary">Papiers Express</span>
-            <span className="text-[9px] font-semibold tracking-widest text-muted-foreground uppercase">Creator</span>
-          </div>
+        <div className="h-16 flex items-center px-6 border-b border-border">
+          <KarriaFullLogo className="h-8 w-auto text-gray-950 dark:text-white" />
         </div>
-        <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+        <nav className="flex-1 px-4 py-6 space-y-1">
           {navigation.map((item) => {
-            const isActive = pathname.startsWith(item.href);
+            const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
-              <Link key={item.name} href={item.href} onClick={() => setOpen(false)}>
-                <div
-                  className={cn(
-                    "flex items-center px-4 py-3 rounded-xl transition-all duration-200 space-x-3",
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-md"
-                      : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
-                  )}
-                >
-                  <item.icon size={20} />
-                  <span className="font-medium">{item.name}</span>
-                </div>
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "flex items-center h-12 px-4 rounded-md transition-all duration-150",
+                  isActive
+                    ? "bg-primary/10 text-primary border-l-2 border-primary"
+                    : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                )}
+              >
+                <item.icon className="h-5 w-5 mr-3" />
+                <span className="font-medium">{item.name}</span>
               </Link>
             );
           })}
         </nav>
-        <div className="p-4 border-t border-border/50">
+        <div className="p-4 border-t border-border">
+          <div className="flex items-center space-x-3 mb-4 px-2">
+            <AppAvatar name={user?.email || "User"} className="h-10 w-10" />
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm font-semibold truncate">{user?.email?.split('@')[0] || "Admin"}</span>
+              <span className="text-xs text-muted-foreground truncate">{user?.role || "Admin"}</span>
+            </div>
+          </div>
           <Button
             variant="ghost"
-            className="w-full justify-start text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+            className="w-full justify-start text-muted-foreground hover:text-destructive hover:bg-destructive/10"
             onClick={() => {
               setOpen(false);
               logout();
             }}
           >
-            <LogOut size={20} className="mr-3" />
+            <LogOut className="h-5 w-5 mr-3" />
             <span>Déconnexion</span>
           </Button>
         </div>

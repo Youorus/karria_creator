@@ -1,5 +1,4 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
-import { getCsrfToken } from "./csrf";
 import { toast } from "sonner";
 
 const apiClient = axios.create({
@@ -13,22 +12,20 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const csrfToken = getCsrfToken();
-    const methods = ["post", "put", "patch", "delete"];
-    
     if (process.env.NODE_ENV === "development") {
-      const isCorrectDomain = config.baseURL === "https://api.papiers-express.fr/api";
+      const isCorrectDomain = config.baseURL === "http://127.0.0.1:8000/api/v1" || config.baseURL?.includes("karria");
       if (!isCorrectDomain) {
          console.warn("[API Debug] Request is going to an unexpected domain:", config.baseURL);
       }
-      if (methods.includes(config.method?.toLowerCase() || "") && !csrfToken) {
-         console.warn("[API Debug] CSRF token is missing before a POST/PUT/PATCH/DELETE request!");
+    }
+
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("access_token");
+      if (token && config.headers) {
+        config.headers.Authorization = `Bearer ${token}`;
       }
     }
 
-    if (csrfToken && config.headers && config.method && methods.includes(config.method.toLowerCase())) {
-      config.headers["X-CSRFToken"] = csrfToken;
-    }
     return config;
   },
   (error) => Promise.reject(error)
