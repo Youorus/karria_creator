@@ -5,6 +5,7 @@ import { Button } from "@/shared/components/ui/button";
 import {
   LayoutDashboard,
   Users,
+  Building2,
   Zap,
   MessageCircle,
   Settings,
@@ -13,6 +14,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Menu,
+  Activity,
+  Share2,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -28,10 +31,14 @@ import { AppAvatar } from "@/shared/components/avatar/AppAvatar";
 export const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Créateurs", href: "/creators", icon: Users },
+  { name: "Entreprises", href: "/companies", icon: Building2 },
+  { name: "Consommation", href: "/user-usage", icon: Activity },
   { name: "Campagnes", href: "/campaigns", icon: Zap },
   { name: "Messages", href: "/social-leads", icon: MessageCircle },
   { name: "Paramètres", href: "/settings", icon: Settings },
-  { name: "Admin", href: "/admin", icon: Shield },
+  { name: "Affiliation", href: "/affiliates", icon: Share2 },
+  { name: "Admin",      href: "/admin",          icon: Shield   },
+  { name: "FinOps",     href: "/admin/finops",   icon: Activity },
 ];
 
 export function AppSidebar() {

@@ -68,7 +68,7 @@ export default function AdminPage() {
 
       <Tabs defaultValue="overview" className="space-y-6">
         <TabsList className="bg-card border border-border h-12 p-1">
-          <TabsTrigger value="overview" className="px-6">Vue d'ensemble</TabsTrigger>
+          <TabsTrigger value="overview" className="px-6">Vue d&apos;ensemble</TabsTrigger>
           <TabsTrigger value="team" className="px-6">Équipe</TabsTrigger>
           <TabsTrigger value="templates" className="px-6">Templates</TabsTrigger>
           <TabsTrigger value="logs" className="px-6">Logs</TabsTrigger>
@@ -149,7 +149,7 @@ export default function AdminPage() {
           <Card className="border-border bg-card">
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Membres de l'équipe</CardTitle>
+                <CardTitle>Membres de l&apos;équipe</CardTitle>
                 <CardDescription>Gérez les accès de votre équipe administrative.</CardDescription>
               </div>
               <Button size="sm" className="glow-primary">
@@ -207,7 +207,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground line-clamp-2 italic italic italic">
-                    "{template.preview}"
+                    &quot;{template.preview}&quot;
                   </p>
                 </CardContent>
                 <div className="p-4 pt-0 flex justify-end">
@@ -225,8 +225,8 @@ export default function AdminPage() {
         <TabsContent value="logs" className="space-y-6">
           <Card className="border-border bg-card">
             <CardHeader>
-              <CardTitle>Logs d'activité</CardTitle>
-              <CardDescription>Historique complet des actions effectuées par l'équipe.</CardDescription>
+              <CardTitle>Logs d&apos;activité</CardTitle>
+              <CardDescription>Historique complet des actions effectuées par l&apos;équipe.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-8">
