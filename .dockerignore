@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+coverage
+.git
+.gitignore
+.env*
+.DS_Store
+*.tsbuildinfo
+.vercel
+Dockerfile
+.dockerignore
+README.md
+GEMINI_TASK.md
