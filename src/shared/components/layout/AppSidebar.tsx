@@ -8,6 +8,7 @@ import {
   Building2,
   Zap,
   MessageCircle,
+  MessagesSquare,
   Settings,
   Shield,
   LogOut,
@@ -27,9 +28,12 @@ import { KarriaIcon } from "@/shared/components/ui/KarriaIcon";
 import { KarriaFullLogo } from "@/shared/components/ui/KarriaFullLogo";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/shared/components/ui/tooltip";
 import { AppAvatar } from "@/shared/components/avatar/AppAvatar";
+import { useSupportConversations } from "@/features/support/hooks/use-support";
+import { isAwaitingReply } from "@/features/support/utils";
 
 export const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "Support", href: "/support", icon: MessagesSquare },
   { name: "Créateurs", href: "/creators", icon: Users },
   { name: "Entreprises", href: "/companies", icon: Building2 },
   { name: "Consommation", href: "/user-usage", icon: Activity },
@@ -46,6 +50,8 @@ export function AppSidebar() {
   const { logout, user } = useAuth();
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const { data: supportInbox } = useSupportConversations({ limit: 100 });
+  const pendingSupportCount = supportInbox?.items.filter(isAwaitingReply).length ?? 0;
 
   useEffect(() => {
     setMounted(true);
@@ -106,8 +112,18 @@ export function AppSidebar() {
                     : "text-muted-foreground hover:bg-accent hover:text-foreground"
                 )}
               >
-                <item.icon className={cn("h-5 w-5 shrink-0", isCollapsed ? "mx-auto" : "mr-3")} />
+                <span className="relative shrink-0">
+                  <item.icon className={cn("h-5 w-5", isCollapsed ? "mx-auto" : "mr-3")} />
+                  {isCollapsed && item.href === "/support" && pendingSupportCount > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-destructive" />
+                  )}
+                </span>
                 {!isCollapsed && <span className="font-medium text-sm whitespace-nowrap">{item.name}</span>}
+                {!isCollapsed && item.href === "/support" && pendingSupportCount > 0 && (
+                  <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[11px] font-bold text-destructive-foreground">
+                    {pendingSupportCount > 9 ? "9+" : pendingSupportCount}
+                  </span>
+                )}
               </Link>
             );
 
@@ -171,6 +187,8 @@ export function MobileNav() {
   const pathname = usePathname();
   const { logout, user } = useAuth();
   const [open, setOpen] = useState(false);
+  const { data: supportInbox } = useSupportConversations({ limit: 100 });
+  const pendingSupportCount = supportInbox?.items.filter(isAwaitingReply).length ?? 0;
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -201,6 +219,11 @@ export function MobileNav() {
               >
                 <item.icon className="h-5 w-5 mr-3" />
                 <span className="font-medium">{item.name}</span>
+                {item.href === "/support" && pendingSupportCount > 0 && (
+                  <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[11px] font-bold text-destructive-foreground">
+                    {pendingSupportCount > 9 ? "9+" : pendingSupportCount}
+                  </span>
+                )}
               </Link>
             );
           })}
