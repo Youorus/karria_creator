@@ -13,7 +13,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
 # NEXT_PUBLIC_* vars are inlined at build time — override via Dokploy env (passed as build args)
-ARG NEXT_PUBLIC_API_BASE_URL=https://apply.karria.fr/api/v1
+ARG NEXT_PUBLIC_API_BASE_URL=https://api.karria.fr/api/v1
 ARG NEXT_PUBLIC_APP_NAME="Papiers Express Creator Program"
 ARG NEXT_PUBLIC_USE_MOCKS=false
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
